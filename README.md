@@ -106,7 +106,22 @@ PostgreSQL 领取语义、通知连接及 Compose 启动依赖见 [PostgreSQL SE
 
 ### PostgreSQL 多 Worker 实测
 
-等待 GitHub Actions 或 PostgreSQL 本地验收实测。每轮用 PostgreSQL 审计事件核对至少两个独立 Worker 实际领取任务。两项回归和压测通过后，Actions 会生成含实测的最终项目包。
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1)。 Docker Compose 5.1.3。 GitHub Actions 测试提交 `f413d4650ef3`，第 1 次运行。 [Actions 运行记录](https://github.com/liupeisen-sys/Process_Reconciliation_Backend/actions/runs/52360129947)
+
+12 个并发客户端，配置 2 个 Worker 进程、每进程 2 个槽位。审计事件记录到 2 个进程实际领取任务。合成参考序列长 384–392，观察序列长 383–391。
+
+| 指标 | 实测值 |
+| --- | ---: |
+| 提交响应／唯一任务 | 96／32 |
+| 提交响应吞吐 | 31.05 响应/秒 |
+| 提交 P50／P95／P99 | 391.899／583.061／643.979 ms |
+| 受理至全部可复核的吞吐 | 6.49 独立任务/秒 |
+| 签名投递／唯一收据／唯一工单 | 64／32／32 |
+| 额外领取事件／额外批准事件／额外工单 | 0／0／0 |
+
+吞吐和延迟描述这次合成短时负载。提交吞吐包含幂等回读，处理吞吐包含受理与计算。压测逐项核对任务、工单、Outbox 及带请求关联标识的 Mock 收据。
+
+[PostgreSQL 原始压测记录](docs/load-postgres.json)
 
 <!-- postgres-evidence:end -->
 
