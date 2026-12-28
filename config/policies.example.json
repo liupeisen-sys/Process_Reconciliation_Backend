@@ -1,0 +1,79 @@
+[
+  {
+    "version": "payments-v1",
+    "events": [
+      "AUTHORIZED",
+      "CAPTURED",
+      "SETTLED",
+      "REFUNDED"
+    ],
+    "insert": {
+      "AUTHORIZED": 12,
+      "CAPTURED": 28,
+      "SETTLED": 35,
+      "REFUNDED": 45
+    },
+    "delete": {
+      "AUTHORIZED": 12,
+      "CAPTURED": 38,
+      "SETTLED": 44,
+      "REFUNDED": 70
+    },
+    "substitute": {
+      "AUTHORIZED": {
+        "AUTHORIZED": 0,
+        "CAPTURED": 18,
+        "SETTLED": 32,
+        "REFUNDED": 90
+      },
+      "CAPTURED": {
+        "AUTHORIZED": 25,
+        "CAPTURED": 0,
+        "SETTLED": 20,
+        "REFUNDED": 40
+      },
+      "SETTLED": {
+        "AUTHORIZED": 36,
+        "CAPTURED": 24,
+        "SETTLED": 0,
+        "REFUNDED": 30
+      },
+      "REFUNDED": {
+        "AUTHORIZED": 70,
+        "CAPTURED": 80,
+        "SETTLED": 60,
+        "REFUNDED": 0
+      }
+    },
+    "rules": [
+      {
+        "id": "payments-v1.cost",
+        "version": 1,
+        "title": "支付流程核验代价",
+        "excerpt": "从参考记录到观察记录定向计价。观察侧缺少退款比额外出现退款风险更高。",
+        "guidance": "对照任务保存的矩阵和差异下标，通过支付流水核查授权、扣款、结算和退款。"
+      },
+      {
+        "id": "event-change-v1",
+        "version": 1,
+        "title": "两侧事件发生替换",
+        "excerpt": "参考和观察位置均有事件但类型不同。高价替换可能表现为两个空位差异。",
+        "guidance": "检查两侧的事件编码和映射版本。出现不同的最优对齐时先核对总代价。"
+      },
+      {
+        "id": "extra-event-v1",
+        "version": 1,
+        "title": "观察侧多出事件",
+        "excerpt": "观察侧有事件而参考侧对齐为空位。重复调用和合理的额外步骤都可能出现这种结果。",
+        "guidance": "按照观察侧下标查操作时间和业务标识，区分重复上报、合法补充与顺序异常。"
+      },
+      {
+        "id": "missing-event-v1",
+        "version": 1,
+        "title": "观察侧缺少事件",
+        "excerpt": "参考侧有事件而观察侧对齐为空位。差异位置采用各自原序列的零起点下标。",
+        "guidance": "按参考下标查审批或过账记录，同时核对源系统是否漏采、迟到或漏处理。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {"token": "compose-local-alice-submit-token", "tenant": "tenant-a", "actor": "alice", "role": "submitter"},
+  {"token": "compose-local-riley-review-token", "tenant": "tenant-a", "actor": "riley", "role": "reviewer"},
+  {"token": "compose-local-bob-submit-token", "tenant": "tenant-b", "actor": "bob", "role": "submitter"},
+  {"token": "compose-local-rowan-review-token", "tenant": "tenant-b", "actor": "rowan", "role": "reviewer"},
+  {"token": "compose-local-internal-ops-token", "tenant": "internal", "actor": "ops", "role": "ops"}
+]

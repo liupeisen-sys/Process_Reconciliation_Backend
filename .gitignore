@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+data/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+identities.local.json
+/load-postgres.json
+/load-sqlite.json
+/benchmark-evidence/
+/Process_Reconciliation_Backend*.zip

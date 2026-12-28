@@ -1,0 +1,103 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "implementation": "CPython",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "fixture": {
+    "seed": 570,
+    "policy_version": "workflow-v2",
+    "policy_digest": "4253cb005a5db82435111716c926c7764a4bb3ffd892bf2a2a48f31ee7b5c25a"
+  },
+  "measurement": {
+    "wall_time": "in-process solver core, uninstrumented",
+    "allocations": "peak Python allocations, separately instrumented with tracemalloc",
+    "time_trials": 3,
+    "allocation_trials": 1,
+    "excludes": "HTTP, rule validation, queue wait, worker startup, database and process RSS"
+  },
+  "equal_optimal_cost_at_every_scale": true,
+  "rows": [
+    {
+      "left_events": 100,
+      "right_events": 100,
+      "cells": 10000,
+      "accepted_by_api": {
+        "basic": true,
+        "efficient": true
+      },
+      "basic": {
+        "cost": 1348,
+        "wall_time_median_ms": 2.33,
+        "python_traced_peak_median_kib": 404.09
+      },
+      "efficient": {
+        "cost": 1348,
+        "wall_time_median_ms": 1.7,
+        "python_traced_peak_median_kib": 404.29
+      },
+      "traced_peak_reduction_percent": -0.05
+    },
+    {
+      "left_events": 500,
+      "right_events": 500,
+      "cells": 250000,
+      "accepted_by_api": {
+        "basic": false,
+        "efficient": true
+      },
+      "basic": {
+        "cost": 6166,
+        "wall_time_median_ms": 54.2,
+        "python_traced_peak_median_kib": 9871.99
+      },
+      "efficient": {
+        "cost": 6166,
+        "wall_time_median_ms": 100.61,
+        "python_traced_peak_median_kib": 239.64
+      },
+      "traced_peak_reduction_percent": 97.57
+    },
+    {
+      "left_events": 1000,
+      "right_events": 1000,
+      "cells": 1000000,
+      "accepted_by_api": {
+        "basic": false,
+        "efficient": true
+      },
+      "basic": {
+        "cost": 12068,
+        "wall_time_median_ms": 229.04,
+        "python_traced_peak_median_kib": 39284.23
+      },
+      "efficient": {
+        "cost": 12068,
+        "wall_time_median_ms": 352.92,
+        "python_traced_peak_median_kib": 289.01
+      },
+      "traced_peak_reduction_percent": 99.26
+    },
+    {
+      "left_events": 2000,
+      "right_events": 2000,
+      "cells": 4000000,
+      "accepted_by_api": {
+        "basic": false,
+        "efficient": false
+      },
+      "basic": {
+        "cost": 24354,
+        "wall_time_median_ms": 879.89,
+        "python_traced_peak_median_kib": 156701.96
+      },
+      "efficient": {
+        "cost": 24354,
+        "wall_time_median_ms": 1508.2,
+        "python_traced_peak_median_kib": 355.37
+      },
+      "traced_peak_reduction_percent": 99.77
+    }
+  ]
+}

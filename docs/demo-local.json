@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "concurrent_submissions": 8,
+  "unique_job_ids_for_same_request": 1,
+  "concurrent_approvals": 4,
+  "unique_approval_tickets": 1,
+  "persisted_events_replayed": 4,
+  "sse_events_resumed": 3,
+  "verified_examples": [
+    "tenant_isolation",
+    "workload_budget",
+    "zero_cost",
+    "versioned_rule_citation",
+    "private_rule_isolation",
+    "event_cursor",
+    "sse_resume",
+    "review_rejection",
+    "restart_and_resume",
+    "cancel_and_keyset",
+    "outbox_ops_scope",
+    "versioned_directional_cost",
+    "read_only_review_brief"
+  ],
+  "sqlite_quick_check": "ok"
+}

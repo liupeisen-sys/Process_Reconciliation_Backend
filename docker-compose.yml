@@ -1,0 +1,83 @@
+x-app: &app
+  build: .
+  image: process-reconciliation-local:2
+  init: true
+
+x-database: &database
+  RECON_DATABASE_URL: postgresql://recon:compose-local-postgres@db:5432/recon
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: recon
+      POSTGRES_PASSWORD: compose-local-postgres
+      POSTGRES_DB: recon
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U recon -d recon"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
+    environment: *database
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *app
+    environment:
+      <<: *database
+      RECON_IDENTITY_FILE: /app/config/compose-identities.json
+      RECON_REVIEW_BRIEF: "1"
+    ports:
+      - "127.0.0.1:${RECON_API_PORT:-8765}:8765"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health/ready', timeout=3).close()"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker", "--concurrency", "2", "--grace", "3"]
+    environment: *database
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    stop_grace_period: 12s
+  relay:
+    <<: *app
+    command: ["python", "-m", "app.relay", "--retry-base", "0.15"]
+    environment:
+      <<: *database
+      RECON_WEBHOOK_URL: http://mock:8770/webhook
+      RECON_WEBHOOK_SECRET: compose-local-webhook-only-secret
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mock:
+        condition: service_healthy
+  mock:
+    <<: *app
+    command: ["python", "-m", "app.mock_webhook", "--host", "0.0.0.0", "--port", "8770", "--db", "/app/mock-data/receipts.sqlite3", "--fail-after-commit-once"]
+    environment:
+      RECON_WEBHOOK_SECRET: compose-local-webhook-only-secret
+    ports:
+      - "127.0.0.1:${RECON_MOCK_PORT:-8770}:8770"
+    volumes:
+      - webhook-data:/app/mock-data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8770/health', timeout=3).close()"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+
+volumes:
+  postgres-data:
+  webhook-data:

@@ -1,0 +1,39 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "implementation": "CPython",
+    "os": "Linux",
+    "architecture": "x86_64"
+  },
+  "fixture": {
+    "seed": 570,
+    "left_events": 330,
+    "right_events": 350,
+    "candidate_cells": 115500,
+    "event_order": [
+      "CREATED",
+      "VALIDATED",
+      "APPROVED",
+      "POSTED"
+    ]
+  },
+  "scope": {
+    "timing": "in-process adapter wall time without tracemalloc",
+    "allocation": "peak Python allocations traced by tracemalloc, separate trials",
+    "time_trials_per_engine": 5,
+    "allocation_trials_per_engine": 3,
+    "excludes": "HTTP, queue wait, solver subprocess launch, SQLite and process RSS"
+  },
+  "equal_optimal_cost": true,
+  "basic": {
+    "cost": 6756,
+    "adapter_wall_time_median_ms": 25.58,
+    "python_traced_peak_median_kib": 4564.37
+  },
+  "efficient": {
+    "cost": 6756,
+    "adapter_wall_time_median_ms": 31.41,
+    "python_traced_peak_median_kib": 348.47
+  },
+  "python_traced_peak_reduction_percent": 92.37
+}
